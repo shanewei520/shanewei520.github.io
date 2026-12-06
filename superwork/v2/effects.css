@@ -76,5 +76,3 @@
 .hero-lockup .hero-claim>span{display:block;font-size:37px;line-height:1.5;letter-spacing:0;white-space:nowrap}
 @media(max-width:700px){.hero-lockup .hero-claim{margin-top:23px}.hero-lockup .hero-claim>span{font-size:8.333333cqw}}
 
-.hero-bottom .internal-notice{display:inline-block;margin-left:14px;color:#a0b9aa;white-space:nowrap}
-@media(max-width:700px){.hero-bottom .internal-notice{display:block;margin:6px 0 0}}
