@@ -4,7 +4,9 @@
 
 复杂的重复工作，交给 SuperWork 一键处理，从填写报销、待办处理、周报汇总、招聘跟进等，重复的工作，点一下就好。
 
-[打开官网](https://shanewei520.github.io/superwork/) · [下载安装包](https://github.com/shanewei520/superwork-website/releases/tag/v1.5.12) · [安装与使用指引](https://shanewei520.github.io/superwork/installation.html)
+[打开官网](https://shanewei520.github.io/superwork/) · [下载安装包](https://github.com/shanewei520/superwork-website/releases/tag/v1.5.12) · [安装与使用指引](https://shanewei520.github.io/superwork/installation.html) · [发版日志](https://shanewei520.github.io/superwork/changelog.html)
+
+[GitHub 文字版日志](superwork/CHANGELOG.md)
 
 ## 能帮你做什么
 
