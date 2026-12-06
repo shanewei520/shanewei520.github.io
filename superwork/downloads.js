@@ -44,21 +44,31 @@
     const primary = control.querySelector('[data-sw-primary]'), panel = panels.get(control);
     const compact = control.classList.contains('sw-download--compact');
     control.dataset.enhanced = 'true'; close(control); document.body.append(panel);
-    let leaveTimer;
+    let leaveTimer, openedOnHover = false;
     for (const option of panel.querySelectorAll('[data-sw-platform]')) {
       option.querySelector('.sw-download-current').hidden = option.dataset.swPlatform !== current;
       if (option.dataset.swPlatform === current && primary.tagName === 'A') {
         primary.href = option.href; primary.download = option.download;
       }
     }
-    control.addEventListener('pointerenter', () => { clearTimeout(leaveTimer); if (fine.matches && !compact) open(control); });
+    control.addEventListener('pointerenter', () => {
+      clearTimeout(leaveTimer);
+      if (fine.matches) {
+        if (compact && control.dataset.open !== 'true') openedOnHover = true;
+        open(control);
+      }
+    });
     for (const element of [control, panel]) {
       element.addEventListener('pointerenter', () => clearTimeout(leaveTimer));
-      element.addEventListener('pointerleave', () => { if (fine.matches && !compact) leaveTimer = setTimeout(() => close(control), 180); });
+      element.addEventListener('pointerleave', () => { if (fine.matches) leaveTimer = setTimeout(() => { openedOnHover = false; close(control); }, 180); });
       element.addEventListener('focusout', event => { if (event.relatedTarget && !control.contains(event.relatedTarget) && !panel.contains(event.relatedTarget)) close(control); });
     }
     primary.addEventListener('click', event => {
-      if (compact || !current || mobile || !fine.matches) { event.preventDefault(); control.dataset.open === 'true' ? close(control) : open(control); }
+      if (compact || !current || mobile || !fine.matches) {
+        event.preventDefault();
+        if (compact && openedOnHover) { openedOnHover = false; open(control); }
+        else control.dataset.open === 'true' ? close(control) : open(control);
+      }
     });
     control.addEventListener('keydown', event => {
       if (event.key === 'Escape') { event.preventDefault(); close(control, true); }
